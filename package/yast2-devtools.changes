@@ -1,4 +1,12 @@
 -------------------------------------------------------------------
+Tue Dec 29 15:48:20 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Run the RSpec tests from test/ in %check on Tumbleweed and add the
+  ruby, rubygem(gettext) and rubygem(rspec) BuildRequires. The
+  tests were always skipped because the gems were not build
+  dependencies.
+
+-------------------------------------------------------------------
 Tue Mar 10 18:25:48 UTC 2026 - Noel Power <nopower@suse.com>
 
 - Add python source files to files processed by

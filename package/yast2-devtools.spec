@@ -33,6 +33,13 @@ BuildRequires:  libxslt
 BuildRequires:  perl-XML-Writer
 BuildRequires:  pkgconfig
 BuildRequires:  sgml-skel
+# the RSpec suite in test/ needs these gems; they are not available on
+# Leap and in the legacy i586 openSUSE_Factory tree of the devel project
+%if 0%{?suse_version} > 1600 && "%{?_repository}" != "openSUSE_Factory"
+BuildRequires:  ruby
+BuildRequires:  rubygem(gettext)
+BuildRequires:  rubygem(rspec)
+%endif
 # required by some scripts like y2makepot
 Requires:       which
 Requires:       yast2-buildtools
@@ -74,7 +81,9 @@ make -f Makefile.cvs all
 
 %install
 %make_install
+%if 0%{?suse_version} <= 1600
 [ -e "%{_datadir}/YaST2/data/devtools/NO_MAKE_CHECK" ] || Y2DIR="%{buildroot}%{_datadir}/YaST2" make check DESTDIR=%{buildroot}
+%endif
 for f in `find %{buildroot}%{_datadir}/applications/YaST2 -name "*.desktop"` ; do
     d=${f##*/}
     %suse_update_desktop_file -d ycc_${d%.desktop} ${d%.desktop}
@@ -88,6 +97,11 @@ prevent ycp developers being flooded by testsuite failures.
 EOF
 
 %fdupes %{buildroot}%{_prefix}
+
+%check
+%if 0%{?suse_version} > 1600 && "%{?_repository}" != "openSUSE_Factory"
+[ -e "%{_datadir}/YaST2/data/devtools/NO_MAKE_CHECK" ] || Y2DIR="%{buildroot}%{_datadir}/YaST2" make check DESTDIR=%{buildroot}
+%endif
 
 %files
 %dir %{_datadir}/emacs
